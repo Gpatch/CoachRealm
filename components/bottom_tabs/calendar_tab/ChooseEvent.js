@@ -21,8 +21,8 @@ const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
   };
 
   const openClientModal = () => {
-    closeModal();
     setClientModalVisible(true);
+    closeModal();
   };
 
   const closeClientModal = () => {
@@ -35,6 +35,7 @@ const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
       <ClientChooseModal
         visible={clientModalVisible}
         closeModal={closeClientModal}
+        openEventsModal={openModal}
       />
       <Modal
         visible={visible}

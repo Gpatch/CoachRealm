@@ -10,8 +10,13 @@ import {
 } from 'react-native';
 import DataContext from '../../DataContext';
 
-const ClientChooseModal = ({visible, closeModal}) => {
+const ClientChooseModal = ({visible, closeModal, openEventsModal}) => {
   const {clientsInfo} = useContext(DataContext);
+
+  const goBack = () => {
+    closeModal();
+  };
+
   return (
     <Modal
       visible={visible}
@@ -21,6 +26,11 @@ const ClientChooseModal = ({visible, closeModal}) => {
       <View style={styles.modalContainer}>
         <View style={styles.modal}>
           <Text>Hello World!</Text>
+          <TouchableOpacity
+            onPress={goBack}
+            style={[styles.button, styles.backButton]}>
+            <Text>Go Back</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </Modal>
@@ -40,6 +50,15 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     padding: 20,
     borderRadius: 10,
+  },
+  button: {
+    marginTop: 20,
+    paddingVertical: 20,
+    borderRadius: 5,
+  },
+  backButton: {
+    marginRight: 10,
+    backgroundColor: 'blue',
   },
 });
 
