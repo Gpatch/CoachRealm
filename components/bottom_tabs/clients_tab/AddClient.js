@@ -9,12 +9,12 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import {addNewClient} from '../local_database/local_db_data_mng';
-import {getClientsInfo} from '../local_database/local_db_get_data';
-import {postClientsToApi} from '../local_database/db_post';
-import DataContext from './DataContext';
-import {getMaxClientId} from '../local_database/local_db_get_data';
-import {postUpdateUserToApi} from '../local_database/db_post';
+import {addNewClient} from '../../../db_management/local_db_data';
+import {getClientsInfo} from '../../../db_management/local_db_data';
+import {postClientsToApi} from '../../../db_management/api_calls';
+import DataContext from '../../DataContext';
+import {getMaxClientId} from '../../../db_management/local_db_data';
+import {postUpdateUserToApi} from '../../../db_management/api_calls';
 import {ColorSpace} from 'react-native-reanimated';
 
 const NewClientModal = ({

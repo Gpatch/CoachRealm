@@ -2,18 +2,15 @@ import {StyleSheet, Text, View} from 'react-native';
 import {AppRegistry} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
-import {
-  uploadDataUsers,
-  uploadDataClients,
-} from './local_database/local_db_upload';
-import NavBar from './components/NavBar';
-import {getUserInfo, getClientsInfo} from './local_database/local_db_get_data';
-import {flushUsers, flushClients} from './local_database/local_db_delete';
+import {uploadDataUsers, uploadDataClients} from './db_management/api_calls';
+import NavBar from './components/bottom_tabs/BottomTabs';
+import {getUserInfo, getClientsInfo} from './db_management/local_db_data';
+import {flushUsers, flushClients} from './db_management/local_db_flush';
 import {
   createTableUsers,
   createTableClients,
-} from './local_database/local_db_create';
-import {postClientsToApi} from './local_database/db_post';
+} from './db_management/local_db_create';
+import {postClientsToApi} from './db_management/api_calls';
 import DataContext from './components/DataContext';
 
 AppRegistry.registerComponent('MyApp', () => App);

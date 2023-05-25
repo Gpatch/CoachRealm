@@ -1,24 +1,12 @@
 import React, {useState, useEffect, useContext} from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
-import {getUserInfo} from '../../local_database/local_db_get_data';
-import DataContext from '../DataContext';
+import {getUserInfo} from '../../../db_management/local_db_data';
+import DataContext from '../../DataContext';
 import {useFocusEffect} from '@react-navigation/native';
 
 const DashboardScreen = ({route}) => {
   const {userInfo} = useContext(DataContext);
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     // Perform any necessary data fetching or updates here
-  //     // This code will run each time the screen receives focus
 
-  //     return () => {
-  //       // Optional cleanup function
-  //       // This code will run when the screen loses focus
-  //     };
-  //   }, []),
-  // );
-
-  //console.log('INSIDE Dashboard: ' + clientsInfo[0]);
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>

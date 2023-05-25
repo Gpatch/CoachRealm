@@ -15,11 +15,11 @@ import {
   ScrollView,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import NewClientModal from '../AddClient';
-import DataContext from '../DataContext';
-import {deleteClients} from '../../local_database/local_db_data_mng';
-import {postDeleteClientsToApi} from '../../local_database/db_post';
-import {postUpdateUserToApi} from '../../local_database/db_post';
+import NewClientModal from './AddClient';
+import DataContext from '../../DataContext';
+import {deleteClients} from '../../../db_management/local_db_data';
+import {postDeleteClientsToApi} from '../../../db_management/api_calls';
+import {postUpdateUserToApi} from '../../../db_management/api_calls';
 
 const ClientsScreen = ({route}) => {
   const navigation = useNavigation();

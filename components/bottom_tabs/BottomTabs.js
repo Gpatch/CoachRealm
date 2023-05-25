@@ -2,13 +2,13 @@ import React, {useContext} from 'react';
 import {Text, View, StyleSheet, Image} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createStackNavigator} from '@react-navigation/stack';
-import ClientsScreen from './tabs/Clients';
-import ClientProfileScreen from './ClientProfile';
-import DashboardScreen from './tabs/Dashboard';
-import InsightsScreen from './tabs/Insights';
-import SettingsScreen from './tabs/Settings';
-import CalendarScreen from './tabs/Calendar';
-import DataContext from './DataContext';
+import ClientsScreen from './clients_tab/Clients';
+import ClientProfileScreen from './clients_tab/ClientProfile';
+import DashboardScreen from './dashboard_tab/Dashboard';
+import InsightsScreen from './insights_tab/Insights';
+import SettingsScreen from './settings_tab/Settings';
+import CalendarScreen from './calendar_tab/Calendar';
+import DataContext from '../DataContext';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -31,7 +31,7 @@ const ClientsTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../assets/icons/clients.png')}
+      source={require('../../assets/icons/clients.png')}
     />
   </View>
 );
@@ -45,7 +45,7 @@ const CalendarTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../assets/icons/calendar.png')}
+      source={require('../../assets/icons/calendar.png')}
     />
   </View>
 );
@@ -59,7 +59,7 @@ const DashboardTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../assets/icons/dashboard.png')}
+      source={require('../../assets/icons/clients.png')}
     />
   </View>
 );
@@ -73,7 +73,7 @@ const InsightsTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../assets/icons/insights.png')}
+      source={require('../../assets/icons/insights.png')}
     />
   </View>
 );
@@ -87,7 +87,7 @@ const SettingsTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../assets/icons/settings.png')}
+      source={require('../../assets/icons/settings.png')}
     />
   </View>
 );
