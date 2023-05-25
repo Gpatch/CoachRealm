@@ -58,6 +58,7 @@ const ClientsCalendar = () => {
       <EventOptionsModal
         visible={modalVisible}
         closeModal={closeModal}
+        openModal={openModal}
         date={selectedDate}
       />
       {/* Agenda */}

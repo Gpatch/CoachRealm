@@ -8,8 +8,10 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import ClientChooseModal from './ChooseClient';
 
-const EventOptionsModal = ({visible, closeModal, date}) => {
+const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
+  const [clientModalVisible, setClientModalVisible] = useState(false);
   const clientSelecton = () => {
     console.log('Client Selection Page');
   };
@@ -18,35 +20,50 @@ const EventOptionsModal = ({visible, closeModal, date}) => {
     console.log('Event Selection Page');
   };
 
+  const openClientModal = () => {
+    closeModal();
+    setClientModalVisible(true);
+  };
+
+  const closeClientModal = () => {
+    openModal();
+    setClientModalVisible(false);
+  };
+
   return (
-    <Modal
-      visible={visible}
-      animationType="fade"
-      transparent={true}
-      onRequestClose={closeModal}>
-      <View style={styles.modalContainer}>
-        <View style={styles.modal}>
-          <Text>Hello</Text>
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              onPress={clientSelecton}
-              style={[styles.button, styles.optionButton]}>
-              <Text style={styles.buttonText}>Schedule Session</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={eventSelecton}
-              style={[styles.button, styles.optionButton]}>
-              <Text style={styles.buttonText}>Schedule other event</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={closeModal}
-              style={[styles.button, styles.closeButton]}>
-              <Text style={styles.buttonText}>Close</Text>
-            </TouchableOpacity>
+    <View>
+      <ClientChooseModal
+        visible={clientModalVisible}
+        closeModal={closeClientModal}
+      />
+      <Modal
+        visible={visible}
+        animationType="fade"
+        transparent={true}
+        onRequestClose={closeModal}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modal}>
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                onPress={openClientModal}
+                style={[styles.button, styles.optionButton]}>
+                <Text style={styles.buttonText}>Schedule Session</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={eventSelecton}
+                style={[styles.button, styles.optionButton]}>
+                <Text style={styles.buttonText}>Schedule other event</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={closeModal}
+                style={[styles.button, styles.closeButton]}>
+                <Text style={styles.buttonText}>Close</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-      </View>
-    </Modal>
+      </Modal>
+    </View>
   );
 };
 const styles = StyleSheet.create({
