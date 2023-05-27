@@ -9,11 +9,9 @@ const ClientsCalendar = () => {
   const [selectedDate, setSelectedDate] = useState('');
   // Dummy data for events
   const events = {
-    '2023-05-23': [{title: 'Event 1'}],
-    '2023-05-24': [{title: 'Event 2'}, {title: 'Event 3'}],
-    '2023-05-25': [{title: 'Event 4'}],
-    '2023-06-01': [{title: 'Event 4'}],
-    '2023-06-10': [{title: 'Event 4'}],
+    '2023-05-28': [{title: 'Event 4'}],
+    '2023-05-29': [{title: 'Event 5'}],
+    '2023-05-30': [{title: 'Event 10'}],
   };
 
   // Function to render each item in the agenda

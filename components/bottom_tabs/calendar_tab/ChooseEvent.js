@@ -12,9 +12,6 @@ import ClientChooseModal from './ChooseClient';
 
 const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
   const [clientModalVisible, setClientModalVisible] = useState(false);
-  const clientSelecton = () => {
-    console.log('Client Selection Page');
-  };
 
   const eventSelecton = () => {
     console.log('Event Selection Page');
@@ -22,12 +19,15 @@ const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
 
   const openClientModal = () => {
     setClientModalVisible(true);
-    closeModal();
   };
 
   const closeClientModal = () => {
-    openModal();
     setClientModalVisible(false);
+  };
+
+  const handleSessionsBtnPress = () => {
+    openClientModal();
+    closeModal();
   };
 
   return (
@@ -35,7 +35,9 @@ const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
       <ClientChooseModal
         visible={clientModalVisible}
         closeModal={closeClientModal}
-        openEventsModal={openModal}
+        openModal={openClientModal}
+        openChooseEventModal={openModal}
+        date={date}
       />
       <Modal
         visible={visible}
@@ -46,7 +48,7 @@ const EventOptionsModal = ({visible, closeModal, openModal, date}) => {
           <View style={styles.modal}>
             <View style={styles.buttonContainer}>
               <TouchableOpacity
-                onPress={openClientModal}
+                onPress={handleSessionsBtnPress}
                 style={[styles.button, styles.optionButton]}>
                 <Text style={styles.buttonText}>Schedule Session</Text>
               </TouchableOpacity>

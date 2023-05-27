@@ -59,7 +59,7 @@ const DashboardTabIcon = ({size, focused, color}) => (
         height: 30,
         tintColor: focused ? '#800080' : '#748c94',
       }}
-      source={require('../../assets/icons/clients.png')}
+      source={require('../../assets/icons/dashboard.png')}
     />
   </View>
 );
