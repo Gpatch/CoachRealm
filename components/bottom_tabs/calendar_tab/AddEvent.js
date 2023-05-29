@@ -16,8 +16,10 @@ import {DateTime} from 'luxon';
 
 const AddEventModal = ({visible, date, closeModal, openModal, clientInfo}) => {
   //const [selectedType, setSelectedType] = useState('');
-  const [open, setOpen] = useState(false);
+  const [openFrom, setOpenFrom] = useState(false);
+  const [opneUntil, setOpenUntil] = useState(false);
   const [fromDate, setFromDate] = useState(new Date());
+  const [untilDate, setUntilDate] = useState(new Date());
   const [notes, setNotes] = useState('');
 
   const handleNotesChange = text => {
@@ -26,12 +28,9 @@ const AddEventModal = ({visible, date, closeModal, openModal, clientInfo}) => {
 
   const combineDateAndTime = (dateString, time) => {
     const combinedDate = new Date(dateString);
-    combinedDate.setUTCHours(time.getHours());
-    combinedDate.setUTCMinutes(time.getMinutes());
-
-    console.log('new time: ' + combinedDate);
-    //setFromDate(combinedDate);
-    console.log(combinedDate);
+    combinedDate.setHours(time.getHours());
+    combinedDate.setMinutes(time.getMinutes());
+    return combinedDate;
   };
 
   return (
@@ -53,20 +52,39 @@ const AddEventModal = ({visible, date, closeModal, openModal, clientInfo}) => {
             <Text style={styles.label}>Start Time:</Text>
             <TouchableOpacity
               style={[styles.button, styles.backButton]}
-              onPress={() => setOpen(true)}>
+              onPress={() => setOpenFrom(true)}>
               <Text>{fromDate.getHours() + ':' + fromDate.getMinutes()}</Text>
             </TouchableOpacity>
             <DatePicker
               modal
-              open={open}
+              open={openFrom}
               date={fromDate}
               mode={'time'}
               onConfirm={selectedTime => {
-                setOpen(false);
-                combineDateAndTime(date, selectedTime);
+                setOpenFrom(false);
+                setFromDate(combineDateAndTime(date, selectedTime));
               }}
               onCancel={() => {
-                setOpen(false);
+                setOpenFrom(false);
+              }}
+            />
+            <Text style={styles.label}>End Time:</Text>
+            <TouchableOpacity
+              style={[styles.button, styles.backButton]}
+              onPress={() => setOpenUntil(true)}>
+              <Text>{untilDate.getHours() + ':' + untilDate.getMinutes()}</Text>
+            </TouchableOpacity>
+            <DatePicker
+              modal
+              open={opneUntil}
+              date={fromDate}
+              mode={'time'}
+              onConfirm={selectedTime => {
+                setOpenUntil(false);
+                setUntilDate(combineDateAndTime(date, selectedTime));
+              }}
+              onCancel={() => {
+                setOpenUntil(false);
               }}
             />
           </View>
@@ -111,13 +129,14 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   button: {
-    marginTop: 20,
+    marginTop: 10,
+    marginBottom: 20,
     paddingVertical: 20,
     borderRadius: 5,
   },
   backButton: {
     marginRight: 10,
-    backgroundColor: 'blue',
+    backgroundColor: '#f2f2f2',
   },
 });
 

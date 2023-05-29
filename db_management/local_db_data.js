@@ -47,6 +47,31 @@ export const addNewClient = async (data, total, userId) => {
   });
 };
 
+export const addNewEvent = async data => {
+  return new Promise((resolve, reject) => {
+    db.transaction(tx => {
+      tx.executeSql(
+        'INSERT INTO events (user_id, client_id, type, description, from, until) VALUES (?, ?, ?, ?, ?, ?)',
+        [
+          data.user_id,
+          data.client_id,
+          data.type,
+          data.description,
+          data.from,
+          data.until,
+        ],
+        (tx, result) => {
+          console.log('Data inserted successfully for event');
+        },
+        error => {
+          console.log('Error occurred while inserting data:', error);
+          reject(error);
+        },
+      );
+    });
+  });
+};
+
 export const deleteClients = async (data, total, userId) => {
   return new Promise((resolve, reject) => {
     db.transaction(tx => {
@@ -123,6 +148,35 @@ export const getClientsInfo = async userId => {
               clientsArray.push(rows.item(i));
             }
             resolve(clientsArray);
+          } else {
+            console.log('empty');
+            resolve([]);
+          }
+        },
+        error => {
+          console.log('Error selecting user:', error);
+          reject(error);
+        },
+      );
+    });
+  });
+};
+
+export const getEventsInfo = async userId => {
+  return new Promise((resolve, reject) => {
+    const db = SQLite.openDatabase({name: 'users.db', createFromLocation: 1});
+    db.transaction(tx => {
+      tx.executeSql(
+        'SELECT * FROM events WHERE user_id=?',
+        [userId],
+        (tx, results) => {
+          const rows = results.rows;
+          if (rows.length > 0) {
+            const eventsArray = [];
+            for (let i = 0; i < rows.length; i++) {
+              eventsArray.push(rows.item(i));
+            }
+            resolve(eventsArray);
           } else {
             console.log('empty');
             resolve([]);

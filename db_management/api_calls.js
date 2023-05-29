@@ -72,13 +72,11 @@ export const postUpdateUserToApi = async data => {
 
 export const uploadDataUsers = async () => {
   const db = SQLite.openDatabase({name: 'users.db'});
-  console.log('just before request');
   return new Promise((resolve, reject) => {
     axios
       .get('http://192.168.1.196:3000/users')
       .then(response => {
         const data = response.data;
-        console.log('HERE IS DATA: ' + JSON.stringify(data));
         db.transaction(tx => {
           data.forEach(user => {
             tx.executeSql(
@@ -94,7 +92,7 @@ export const uploadDataUsers = async () => {
                 user.total_clients,
               ],
               () => {
-                console.log('Data inserted successfully');
+                console.log('User data from api inserted successfully');
               },
               error => {
                 console.log('Error occurred while inserting data:', error);
@@ -137,6 +135,44 @@ export const uploadDataClients = async () => {
               ],
               () => {
                 console.log('Clients data from api inserted successfully');
+              },
+              error => {
+                console.log('Error occurred while inserting data:', error);
+                reject(error);
+              },
+            );
+          });
+        });
+        resolve();
+      })
+      .catch(error => {
+        console.log('Error occurred while fetching data:', error);
+        reject(error);
+      });
+  });
+};
+
+export const uploadDataEvents = async () => {
+  const db = SQLite.openDatabase({name: 'users.db'});
+  return new Promise((resolve, reject) => {
+    axios
+      .get('http://192.168.1.196:3000/events')
+      .then(response => {
+        const data = response.data;
+        db.transaction(tx => {
+          data.forEach(event => {
+            tx.executeSql(
+              'INSERT INTO events (user_id, client_id, type, description, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?)',
+              [
+                event.user_id,
+                event.client_id,
+                event.type,
+                event.description,
+                event.from_time,
+                event.until_time,
+              ],
+              () => {
+                console.log('Events data from api inserted successfully');
               },
               error => {
                 console.log('Error occurred while inserting data:', error);

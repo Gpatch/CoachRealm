@@ -9,9 +9,14 @@ const ClientsCalendar = () => {
   const [selectedDate, setSelectedDate] = useState('');
   // Dummy data for events
   const events = {
-    '2023-05-28': [{title: 'Event 4'}],
-    '2023-05-29': [{title: 'Event 5'}],
-    '2023-05-30': [{title: 'Event 10'}],
+    '2023-05-31': [
+      {from_time: '19:00', until_time: '20:00', title: 'Session: Gleb Orlov'},
+      {
+        from_time: '20:00',
+        until_time: '21:00',
+        title: 'Session: Morgan Martin',
+      },
+    ],
   };
 
   // Function to render each item in the agenda
@@ -20,12 +25,16 @@ const ClientsCalendar = () => {
       return item.map((event, index) => (
         <View key={index} style={styles.itemContainer}>
           <Text style={styles.itemTitle}>{event.title}</Text>
+          <Text style={styles.itemTitle}>{event.from_time}</Text>
+          <Text style={styles.itemTitle}>{event.until_time}</Text>
         </View>
       ));
     } else {
       return (
         <View style={styles.itemContainer}>
           <Text style={styles.itemTitle}>{item.title}</Text>
+          <Text style={styles.itemTitle}>{item.from_time}</Text>
+          <Text style={styles.itemTitle}>{item.until_time}</Text>
         </View>
       );
     }
