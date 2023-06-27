@@ -56,7 +56,7 @@ export const createTableEvents = async () => {
     db.transaction(
       tx => {
         tx.executeSql(
-          'CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, client_id INTEGER NOT NULL, type INTEGER, description TEXT, from_time VARCHAR(50), until_time VARCHAR(50), FOREIGN KEY (user_id) REFERENCES users(id), FOREIGN KEY (client_id) REFERENCES clients(id))',
+          'CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, client_id INTEGER NOT NULL, type INTEGER, description TEXT, date VARCHAR(50), from_time VARCHAR(50), until_time VARCHAR(50), FOREIGN KEY (user_id) REFERENCES users(id), FOREIGN KEY (client_id) REFERENCES clients(id))',
           [],
           (tx, results) => {
             console.log('Table created successfully');

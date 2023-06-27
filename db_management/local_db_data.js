@@ -122,6 +122,7 @@ export const getUserInfo = async userId => {
             resolve(rows.item(0));
           } else {
             console.log('empty');
+            resolve();
           }
         },
         error => {
@@ -151,6 +152,31 @@ export const getClientsInfo = async userId => {
           } else {
             console.log('empty');
             resolve([]);
+          }
+        },
+        error => {
+          console.log('Error selecting user:', error);
+          reject(error);
+        },
+      );
+    });
+  });
+};
+
+export const getClientInfo = async clientId => {
+  return new Promise((resolve, reject) => {
+    const db = SQLite.openDatabase({name: 'users.db', createFromLocation: 1});
+    db.transaction(tx => {
+      tx.executeSql(
+        'SELECT * FROM clients WHERE id=?',
+        [clientId],
+        (tx, results) => {
+          const rows = results.rows;
+          if (rows.length > 0) {
+            resolve(rows.item(0));
+          } else {
+            console.log('empty');
+            resolve();
           }
         },
         error => {

@@ -14,85 +14,100 @@ import DataContext from '../../DataContext';
 import DatePicker from 'react-native-date-picker';
 import {DateTime} from 'luxon';
 
-const AddEventModal = ({visible, date, closeModal, openModal, clientInfo}) => {
-  //const [selectedType, setSelectedType] = useState('');
-  const [openFrom, setOpenFrom] = useState(false);
-  const [opneUntil, setOpenUntil] = useState(false);
-  const [fromDate, setFromDate] = useState(new Date());
-  const [untilDate, setUntilDate] = useState(new Date());
-  const [notes, setNotes] = useState('');
+const AddEventModal = React.memo(
+  ({visible, date, closeModal, openModal, clientInfo}) => {
+    const [openFrom, setOpenFrom] = useState(false);
+    const [opneUntil, setOpenUntil] = useState(false);
+    const [fromDate, setFromDate] = useState(new Date());
+    const [untilDate, setUntilDate] = useState(new Date());
+    const [notes, setNotes] = useState('');
+    const {setEvents} = useContext(DataContext);
 
-  const handleNotesChange = text => {
-    setNotes(text);
-  };
+    const combineDateAndTime = (date, time) => {
+      const combinedDate = new Date(date);
+      combinedDate.setHours(time.getHours());
+      combinedDate.setMinutes(time.getMinutes());
+      return combinedDate;
+    };
 
-  const combineDateAndTime = (dateString, time) => {
-    const combinedDate = new Date(dateString);
-    combinedDate.setHours(time.getHours());
-    combinedDate.setMinutes(time.getMinutes());
-    return combinedDate;
-  };
-
-  return (
-    <Modal
-      visible={visible}
-      animationType="fade"
-      transparent={true}
-      onRequestClose={closeModal}>
-      <View style={styles.modalContainer}>
-        <View style={styles.modal}>
-          <Text style={styles.modalTitle}>New Session</Text>
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>
-              {`Name: ${clientInfo.first_name} ${clientInfo.last_name}`}
-            </Text>
-            <Text style={styles.label}>Event Type: Client Session</Text>
-            <Text style={styles.label}>Event Notes:</Text>
-            <TextInput onChangeText={handleNotesChange} style={styles.input} />
-            <Text style={styles.label}>Start Time:</Text>
-            <TouchableOpacity
-              style={[styles.button, styles.backButton]}
-              onPress={() => setOpenFrom(true)}>
-              <Text>{fromDate.getHours() + ':' + fromDate.getMinutes()}</Text>
-            </TouchableOpacity>
-            <DatePicker
-              modal
-              open={openFrom}
-              date={fromDate}
-              mode={'time'}
-              onConfirm={selectedTime => {
-                setOpenFrom(false);
-                setFromDate(combineDateAndTime(date, selectedTime));
-              }}
-              onCancel={() => {
-                setOpenFrom(false);
-              }}
-            />
-            <Text style={styles.label}>End Time:</Text>
-            <TouchableOpacity
-              style={[styles.button, styles.backButton]}
-              onPress={() => setOpenUntil(true)}>
-              <Text>{untilDate.getHours() + ':' + untilDate.getMinutes()}</Text>
-            </TouchableOpacity>
-            <DatePicker
-              modal
-              open={opneUntil}
-              date={fromDate}
-              mode={'time'}
-              onConfirm={selectedTime => {
-                setOpenUntil(false);
-                setUntilDate(combineDateAndTime(date, selectedTime));
-              }}
-              onCancel={() => {
-                setOpenUntil(false);
-              }}
-            />
+    return (
+      <Modal
+        visible={visible}
+        animationType="fade"
+        transparent={true}
+        onRequestClose={closeModal}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modal}>
+            <Text style={styles.modalTitle}>New Session</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>
+                {`Name: ${clientInfo.first_name} ${clientInfo.last_name}`}
+              </Text>
+              <Text style={styles.label}>Event Type: Client Session</Text>
+              <Text style={styles.label}>Event Notes:</Text>
+              <TextInput
+                onChangeText={text => setNotes(text)}
+                style={styles.input}
+              />
+              <Text style={styles.label}>Start Time:</Text>
+              <TouchableOpacity
+                style={[styles.button, styles.backButton]}
+                onPress={() => setOpenFrom(true)}>
+                <Text>{`${fromDate
+                  .getHours()
+                  .toString()
+                  .padStart(2, '0')}:${fromDate
+                  .getMinutes()
+                  .toString()
+                  .padStart(2, '0')}`}</Text>
+              </TouchableOpacity>
+              <DatePicker
+                modal
+                open={openFrom}
+                date={fromDate}
+                mode={'time'}
+                onConfirm={selectedTime => {
+                  setOpenFrom(false);
+                  setFromDate(combineDateAndTime(date, selectedTime));
+                }}
+                onCancel={() => {
+                  setOpenFrom(false);
+                }}
+              />
+              <Text style={styles.label}>End Time:</Text>
+              <TouchableOpacity
+                style={[styles.button, styles.backButton]}
+                onPress={() => setOpenUntil(true)}>
+                <Text>
+                  {`${untilDate
+                    .getHours()
+                    .toString()
+                    .padStart(2, '0')}:${untilDate
+                    .getMinutes()
+                    .toString()
+                    .padStart(2, '0')}`}
+                </Text>
+              </TouchableOpacity>
+              <DatePicker
+                modal
+                open={opneUntil}
+                date={untilDate}
+                mode={'time'}
+                onConfirm={selectedTime => {
+                  setOpenUntil(false);
+                  setUntilDate(combineDateAndTime(date, selectedTime));
+                }}
+                onCancel={() => {
+                  setOpenUntil(false);
+                }}
+              />
+            </View>
           </View>
         </View>
-      </View>
-    </Modal>
-  );
-};
+      </Modal>
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   modalContainer: {

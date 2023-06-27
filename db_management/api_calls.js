@@ -120,8 +120,9 @@ export const uploadDataClients = async () => {
         db.transaction(tx => {
           data.forEach(client => {
             tx.executeSql(
-              'INSERT INTO clients (user_id, email, first_name, last_name, tel, sex, online, total_sessions, sessions_left, total_earnings) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+              'INSERT INTO clients (id ,user_id, email, first_name, last_name, tel, sex, online, total_sessions, sessions_left, total_earnings) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
               [
+                client.internal_id,
                 client.user_id,
                 client.email,
                 client.first_name,
@@ -162,12 +163,14 @@ export const uploadDataEvents = async () => {
         db.transaction(tx => {
           data.forEach(event => {
             tx.executeSql(
-              'INSERT INTO events (user_id, client_id, type, description, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?)',
+              'INSERT INTO events (id, user_id, client_id, type, description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
               [
+                event.internal_id,
                 event.user_id,
-                event.client_id,
+                event.client_internal_id,
                 event.type,
                 event.description,
+                event.date,
                 event.from_time,
                 event.until_time,
               ],

@@ -154,6 +154,7 @@ const NewClientModal = ({
         return;
       } else {
         const data = {
+          internal_id: clients.length + 1,
           user_id: userId,
           email: email,
           first_name: firstName,
