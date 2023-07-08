@@ -14,11 +14,12 @@ import {
   StyleSheet,
   ScrollView,
 } from 'react-native';
+import {BlurView} from '@react-native-community/blur';
+
 import {useNavigation} from '@react-navigation/native';
 import NewClientModal from './AddClient';
 import DataContext from '../../DataContext';
-import {deleteClients} from '../../../db_management/local_db_data';
-import {postDeleteClientsToApi} from '../../../db_management/api_calls';
+
 import {postUpdateUserToApi} from '../../../db_management/api_calls';
 
 const ClientsScreen = ({clients}) => {
@@ -26,9 +27,6 @@ const ClientsScreen = ({clients}) => {
   const {clientsInfo, setClientsInfo, userInfo, setUserInfo} =
     useContext(DataContext);
   const [modalVisible, setModalVisible] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [selectedClients, setSelectedClients] = useState([]);
-  const [deletedClients, setDeletedClients] = useState([]);
 
   const updateClients = data => {
     setClientsInfo(data);
@@ -63,41 +61,23 @@ const ClientsScreen = ({clients}) => {
     }));
   };
 
-  const handleDeleteClientPress = client => {
-    if (editing) {
-      // Remove the client from the list
-      const updatedClients = clientsInfo.filter(item => item.id !== client.id);
-      setDeletedClients(prevDeletedClients => [...prevDeletedClients, client]);
-      setClientsInfo(updatedClients);
-    }
-  };
-
   const renderClientItem = ({item}) => {
     const sessionsLeft = item.sessions_left;
-    let sessionsLeftColor = 'black';
+    let sessionsLeftColor = 'green';
 
     if (sessionsLeft < 7) {
-      sessionsLeftColor = 'yellow';
+      sessionsLeftColor = '#ff7f00';
     }
 
     if (sessionsLeft < 5) {
       sessionsLeftColor = 'red';
     }
 
-    const isSelected = selectedClients.includes(item.id);
-
     return (
       <TouchableOpacity
-        style={[styles.clientItem, isSelected && styles.selectedItem]}
+        style={styles.clientItem}
         onPress={() => handleClientPress(item)}>
-        {editing && ( //IF editing==true, then render this block within {}
-          <TouchableOpacity
-            style={styles.removeButton}
-            onPress={() => handleDeleteClientPress(item)}>
-            <Text style={styles.removeButtonText}>-</Text>
-          </TouchableOpacity>
-        )}
-        <View style={{padding: 16}}>
+        <View>
           <Text style={styles.clientName}>
             {item.first_name + ' ' + item.last_name}
           </Text>
@@ -109,26 +89,11 @@ const ClientsScreen = ({clients}) => {
     );
   };
 
-  const toggleEditing = async () => {
-    if (!editing) {
-      setEditing(true);
-    } else {
-      if (deletedClients.length > 0) {
-        // Update local database
-        await deleteClients(deletedClients);
-        // Update MySQL remote database
-        await postDeleteClientsToApi(deletedClients);
-        updateUserInfo(clientsInfo);
-        setDeletedClients([]);
-      }
-      setEditing(false);
-    }
-  };
-
   return (
     <View style={styles.container}>
       <FlatList
         data={clients}
+        contentContainerStyle={styles.listContent}
         renderItem={renderClientItem}
         keyExtractor={item => item.id.toString()}
       />
@@ -139,15 +104,10 @@ const ClientsScreen = ({clients}) => {
         updateClients={updateClients}
         userId={userInfo.id}
       />
+      <BlurView style={styles.blurView} blurType="light" blurAmount={5} />
       <TouchableOpacity style={styles.addButtonContainer} onPress={openModal}>
         <Text style={styles.addButtonText}>+</Text>
       </TouchableOpacity>
-
-      {/* <TouchableOpacity
-        style={styles.editButtonContainer}
-        onPress={toggleEditing}>
-        <Text style={styles.editButtonText}>{editing ? 'Done' : 'Edit'}</Text>
-      </TouchableOpacity> */}
     </View>
   );
 };
@@ -155,23 +115,27 @@ const ClientsScreen = ({clients}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFF0F5',
+  },
+  listContent: {
+    paddingBottom: 140, // Adjust the value to leave space for the navigation menu
   },
   clientItem: {
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-    borderRadius: 8,
-    padding: 8,
-    marginBottom: 8,
-    elevation: 2,
+    backgroundColor: '#fff',
+    padding: 24,
+    marginTop: 24,
+    marginHorizontal: 24,
+    elevation: 5,
     flexDirection: 'row',
     alignItems: 'center',
     borderColor: 'black',
+    borderRadius: 8,
+    shadowColor: 'rgba(0, 0, 0, 0.5)',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
 
-  selectedItem: {
-    backgroundColor: '#A9A9A9',
-  },
   clientName: {
     fontSize: 18,
     fontWeight: '600',
@@ -195,31 +159,13 @@ const styles = StyleSheet.create({
     fontSize: 26,
     color: 'white',
   },
-  editButtonContainer: {
+  blurView: {
     position: 'absolute',
-    top: 80,
+    left: 20,
     right: 20,
-    backgroundColor: '#800080',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 4,
-  },
-  editButtonText: {
-    fontSize: 16,
-    color: 'white',
-  },
-  removeButton: {
-    backgroundColor: '#FF0000',
-    borderRadius: 20,
-    width: 32,
-    height: 32,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 8,
-  },
-  removeButtonText: {
-    fontSize: 20,
-    color: 'white',
+    bottom: 0,
+    top: '85%',
+    borderRadius: 25,
   },
 });
 

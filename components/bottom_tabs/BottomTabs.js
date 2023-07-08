@@ -192,6 +192,9 @@ const NavBar = () => {
     </Tab.Navigator>
   );
 };
+
+const styles = StyleSheet.create({});
+
 const iconsStyle = StyleSheet.create({
   alignItems: 'center',
   justifyContent: 'center',
