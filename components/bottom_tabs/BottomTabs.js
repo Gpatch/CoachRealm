@@ -1,5 +1,13 @@
-import React, {useContext} from 'react';
-import {Text, View, StyleSheet, Image} from 'react-native';
+import React, {useContext, useState} from 'react';
+import {
+  Text,
+  View,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  Alert,
+  TextInput,
+} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createStackNavigator} from '@react-navigation/stack';
 import ClientsScreen from './clients_tab/Clients';
@@ -13,14 +21,43 @@ import DataContext from '../DataContext';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
-const ClientsStack = ({clientsInfo, userInfo}) => (
-  <Stack.Navigator
-    initialRouteName="ClientsList"
-    screenOptions={{headerShown: false}}>
-    <Stack.Screen name="ClientsList" component={ClientsScreen} />
-    <Stack.Screen name="ClientProfile" component={ClientProfileScreen} />
-  </Stack.Navigator>
-);
+const ClientsStack = ({route}) => {
+  const {clientsInfo} = useContext(DataContext);
+  const [searchQuery, setSearchQuery] = useState('');
+  const filteredClients = clientsInfo.filter(client => {
+    const fullName = `${client.first_name} ${client.last_name}`.toLowerCase();
+    const search = searchQuery.toLowerCase();
+    return fullName.includes(search);
+  });
+  const handleSearchQueryChange = query => {
+    setSearchQuery(query);
+  };
+
+  return (
+    <Stack.Navigator initialRouteName="ClientsList">
+      <Stack.Screen
+        name="ClientsList"
+        children={() => <ClientsScreen clients={filteredClients} />}
+        options={{
+          headerShown: true,
+          headerTitle: 'Clients',
+          headerRight: () => (
+            <TextInput
+              placeholder="Search clients..."
+              value={searchQuery}
+              onChangeText={handleSearchQueryChange}
+            />
+          ),
+        }}
+      />
+      <Stack.Screen
+        name="ClientProfile"
+        component={ClientProfileScreen}
+        options={{headerShown: true, headerTitle: 'Client Profile'}}
+      />
+    </Stack.Navigator>
+  );
+};
 
 const ClientsTabIcon = ({size, focused, color}) => (
   <View style={iconsStyle}>
@@ -107,9 +144,9 @@ const NavBar = () => {
             left: 20,
             right: 20,
             elevation: 0,
-            backgroundColor: '#ffffff',
-            borderColor: '#ffffff',
-            borderRadius: 15,
+            backgroundColor: '#fff',
+            borderColor: '#fff',
+            borderRadius: 20,
             height: 90,
           },
           null,
@@ -118,8 +155,8 @@ const NavBar = () => {
       <Tab.Screen
         name="Clients"
         component={ClientsStack}
-        initialParams={{clientsInfo, userInfo}}
         options={{
+          headerShown: false,
           tabBarIcon: ClientsTabIcon,
         }}
       />

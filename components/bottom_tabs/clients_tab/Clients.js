@@ -21,7 +21,7 @@ import {deleteClients} from '../../../db_management/local_db_data';
 import {postDeleteClientsToApi} from '../../../db_management/api_calls';
 import {postUpdateUserToApi} from '../../../db_management/api_calls';
 
-const ClientsScreen = ({route}) => {
+const ClientsScreen = ({clients}) => {
   const navigation = useNavigation();
   const {clientsInfo, setClientsInfo, userInfo, setUserInfo} =
     useContext(DataContext);
@@ -44,8 +44,10 @@ const ClientsScreen = ({route}) => {
 
   const handleClientPress = client => {
     // navigate to the client profile page with the client's data as a parameter
-    console.log('Client data:' + client);
-    navigation.navigate('ClientProfile', {clientData: client});
+    console.log('Client data:' + JSON.stringify(client));
+    navigation.navigate('ClientProfile', {
+      clientData: client,
+    });
   };
 
   useEffect(() => {
@@ -126,7 +128,7 @@ const ClientsScreen = ({route}) => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={clientsInfo}
+        data={clients}
         renderItem={renderClientItem}
         keyExtractor={item => item.id.toString()}
       />
@@ -141,11 +143,11 @@ const ClientsScreen = ({route}) => {
         <Text style={styles.addButtonText}>+</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={styles.editButtonContainer}
         onPress={toggleEditing}>
         <Text style={styles.editButtonText}>{editing ? 'Done' : 'Edit'}</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 };
@@ -154,17 +156,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: '#fff',
   },
   clientItem: {
-    backgroundColor: 'rgba(216, 252, 255, 0.6)',
+    backgroundColor: 'rgba(255, 255, 255, 0.6)',
     borderRadius: 8,
-    padding: 16,
-    marginBottom: 16,
+    padding: 8,
+    marginBottom: 8,
     elevation: 2,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
     borderColor: 'black',
   },
 
@@ -173,16 +174,15 @@ const styles = StyleSheet.create({
   },
   clientName: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: '600',
     marginBottom: 8,
   },
   sessionLeft: {
     fontSize: 16,
-    fontWeight: 'bold',
   },
   addButtonContainer: {
     position: 'absolute',
-    top: 20,
+    bottom: 160,
     right: 20,
     backgroundColor: '#800080',
     width: 50,

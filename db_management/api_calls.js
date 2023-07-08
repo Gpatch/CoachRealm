@@ -24,6 +24,29 @@ export const postClientsToApi = async data => {
   }
 };
 
+export const postUpdatedClientToApi = async data => {
+  try {
+    const apiUrl = 'http://192.168.1.196:3000/clients/updateclient';
+
+    const response = await axios.post(apiUrl, data, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (response.status !== 200) {
+      throw new Error('Failed to post data to the API');
+    }
+
+    // Data posted successfully to the API
+    console.log('Updated client data posted successfully');
+    return Promise.resolve();
+  } catch (error) {
+    console.error(error);
+    return Promise.reject(error);
+  }
+};
+
 export const postDeleteClientsToApi = async data => {
   try {
     const apiUrl = 'http://192.168.1.196:3000/clients/delete';

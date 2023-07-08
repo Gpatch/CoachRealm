@@ -47,6 +47,47 @@ export const addNewClient = async (data, total, userId) => {
   });
 };
 
+export const updateClient = async (data, userId) => {
+  return new Promise((resolve, reject) => {
+    db.transaction(tx => {
+      tx.executeSql(
+        `UPDATE clients
+        SET
+        email = ?,
+        first_name = ?,
+        last_name = ?,
+        tel = ?,
+        sex = ?,
+        online = ?,
+        total_sessions = ?,
+        sessions_left = ?,
+        total_earnings = ?
+        WHERE
+        user_id = ?;`,
+        [
+          data.email,
+          data.first_name,
+          data.last_name,
+          data.tel,
+          data.sex,
+          data.online,
+          data.total_sessions,
+          data.sessions_left,
+          data.total_earnings,
+          data.user_id,
+        ],
+        (tx, result) => {
+          console.log('Data for client successfully been updated!');
+        },
+        error => {
+          console.log('Error occurred while updating client data:', error);
+          reject(error);
+        },
+      );
+    });
+  });
+};
+
 export const addNewEvent = async data => {
   return new Promise((resolve, reject) => {
     db.transaction(tx => {

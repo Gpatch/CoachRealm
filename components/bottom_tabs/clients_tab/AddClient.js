@@ -168,9 +168,10 @@ const NewClientModal = ({
         };
         await addNewClient(data, clients.length + 1, userId);
         await postClientsToApi(data);
+
         const d = await getClientsInfo(1);
         updateClients(d);
-        updateTotalClients(clients.length + 1);
+        updateTotalClients(d.length);
         close();
       }
     } catch (error) {
@@ -181,7 +182,7 @@ const NewClientModal = ({
   return (
     <Modal
       visible={visible}
-      animationType="fade"
+      animationType="slide"
       transparent={true}
       onRequestClose={close}>
       <View style={styles.modalContainer}>
@@ -402,7 +403,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'blue',
   },
   addButton: {
-    backgroundColor: 'green',
+    backgroundColor: '#3484f0',
   },
   buttonText: {
     textAlign: 'center',
