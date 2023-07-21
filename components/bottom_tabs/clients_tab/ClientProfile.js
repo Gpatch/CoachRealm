@@ -163,17 +163,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#ff4081',
   },
   editButtonText: {
+    fontFamily: 'Poppins',
     color: 'white',
     fontSize: 16,
     fontWeight: 'bold',
   },
   nameText: {
+    fontFamily: 'Poppins',
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
     color: '#333333',
   },
   infoText: {
+    fontFamily: 'Poppins',
     fontSize: 16,
     marginBottom: 10,
     color: '#666666',
@@ -184,6 +187,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   deleteButtonTxt: {
+    fontFamily: 'Poppins',
     textAlign: 'center',
     top: '25%',
     color: 'white',
@@ -191,6 +195,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   paymentButtonTxt: {
+    fontFamily: 'Poppins',
     textAlign: 'center',
     color: 'white',
     fontSize: 16,

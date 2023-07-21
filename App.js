@@ -53,7 +53,6 @@ const App = () => {
         setClientsInfo(clientsRes);
         setEvents(eventsRes);
         setLoading(false);
-        console.log(JSON.stringify(eventsRes));
       } catch (error) {
         console.warn(error);
       }

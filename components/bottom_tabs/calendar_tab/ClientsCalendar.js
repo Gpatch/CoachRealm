@@ -10,159 +10,54 @@ import {
   ExpandableCalendar,
   AgendaList,
   CalendarProvider,
-  WeekCalendar,
 } from 'react-native-calendars';
-import moment from 'moment';
 import EventOptionsModal from './ChooseEvent';
 import {getClientInfo} from '../../../db_management/local_db_data';
 import DataContext from '../../DataContext';
 
 const AgendaItem = ({item}) => {
+  const convertDateToTime = date => {
+    const processedDate = new Date(date);
+    const timeString = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: false,
+    }).format(processedDate);
+    return timeString;
+  };
+
   return (
     <TouchableOpacity style={styles.item}>
-      <View>
-        <Text style={styles.itemHourText}>{item.from_time}</Text>
-        <Text style={styles.itemDurationText}>{item.until_time}</Text>
+      <View style={styles.timeContainer}>
+        <Text style={styles.itemHourText}>
+          {convertDateToTime(item.from_time)}
+        </Text>
+        <Text style={styles.itemHourText}>
+          {convertDateToTime(item.until_time)}
+        </Text>
       </View>
-      <Text style={styles.itemTitleText}>{item.title}</Text>
+      <View style={styles.contentContainer}>
+        <Text style={styles.itemTitleText}>{item.title}</Text>
+        <Text style={styles.itemDescrText}>
+          Description: {item.description}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 };
 
 const ClientsCalendar = React.memo(() => {
   const [modalVisible, setModalVisible] = useState(false);
-  const [selectedDate, setSelectedDate] = useState('');
-  const [eventsData, setEventsData] = useState([]);
   const {events} = useContext(DataContext);
-  const [loading, setLoading] = useState(true);
-
-  //Convert raw data entry from db to format for the calendar
-  const convertToEventDataEntry = async data => {
-    let type;
-    switch (data.type) {
-      case 0:
-        type = 'Session';
-        break;
-      case 1:
-        type = 'Consultation';
-        break;
-      default:
-        type = 'Other';
-        break;
-    }
-    const retrieved_client = await getClientInfo(data.client_id);
-    const constructed_title = `${type}: ${retrieved_client.first_name} ${retrieved_client.last_name}`;
-
-    const final = {
-      title: data.date,
-      data: [
-        {
-          from_time: data.from_time,
-          until_time: data.until_time,
-          title: constructed_title,
-        },
-      ],
-    };
-    return final;
-  };
-
-  //Appends a single data entry to events
-  const appendNewEvent = useCallback(
-    async event => {
-      if (Array.isArray(eventsData) && eventsData.length > 0) {
-        const foundItem = eventsData.find(item => item.title === event.title);
-
-        if (foundItem) {
-          foundItem.data.push(event.data[0]);
-          console.log('found item: ' + JSON.stringify(foundItem));
-        } else {
-          setEventsData(prevEvents => [
-            ...prevEvents,
-            {
-              title: event.title,
-              data: event.data,
-            },
-          ]);
-        }
-      } else {
-        setEventsData([
-          {
-            title: event.title,
-            data: event.data,
-          },
-        ]);
-      }
-    },
-    [eventsData],
-  );
-
-  //Convert every entry in the array of raw events data from db to format for the calendar
-  const convertRawEventsToData = useCallback(
-    async rawData => {
-      for (const rawEntry of rawData) {
-        const convertedEntry = await convertToEventDataEntry(rawEntry);
-        await appendNewEvent(convertedEntry);
-      }
-    },
-    [appendNewEvent],
-  );
-
-  useEffect(() => {
-    const processEvents = async () => {
-      try {
-        //console.log(JSON.stringify(events));
-        await convertRawEventsToData(events);
-        setLoading(false);
-      } catch (error) {
-        console.warn(error);
-      }
-    };
-    processEvents();
-    console.log('result: ' + JSON.stringify(eventsData));
-  }, [convertRawEventsToData, eventsData, events]);
-
-  // const events = [
-  //   {
-  //     title: '2023-05-29',
-  //     data: [
-  //       {from_time: '19:00', until_time: '20:00', title: 'Session: Gleb Orlov'},
-  //       {
-  //         from_time: '20:00',
-  //         until_time: '21:00',
-  //         title: 'Session: Morgan Martin',
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     title: '2023-05-30',
-  //     data: [
-  //       {from_time: '19:00', until_time: '20:00', title: 'Session: Gleb Orlov'},
-  //       {
-  //         from_time: '20:00',
-  //         until_time: '21:00',
-  //         title: 'Session: Morgan Martin',
-  //       },
-  //     ],
-  //   },
-  // ];
 
   // Function to render each item in the agenda
   const renderAgendaItem = useCallback(({item}) => {
     return <AgendaItem item={item} />;
   }, []);
 
-  // Function to handle date press
-  const handleDatePress = date => {
-    console.log('Clicked date:', date.dateString);
-    console.log('EVENTS' + JSON.stringify(eventsData));
-    setSelectedDate(date.dateString);
-    openModal();
-    // Perform your action here based on the clicked date
-  };
-
   // Calculate the maximum height for the Agenda
-  const windowHeight = Dimensions.get('window').height;
-  const maxAgendaHeight = windowHeight - 100; // Adjust the value as needed
+  //const windowHeight = Dimensions.get('window').height;
+  //const maxAgendaHeight = windowHeight - 100; // Adjust the value as needed
 
   const openModal = () => {
     setModalVisible(true);
@@ -172,29 +67,29 @@ const ClientsCalendar = React.memo(() => {
     setModalVisible(false);
   };
 
-  if (!loading) {
-    return (
-      <View style={styles.container}>
-        <EventOptionsModal
-          visible={modalVisible}
-          closeModal={closeModal}
-          openModal={openModal}
-          date={selectedDate}
-        />
+  return (
+    <View style={styles.container}>
+      <EventOptionsModal
+        visible={modalVisible}
+        closeModal={closeModal}
+        openModal={openModal}
+      />
 
-        <CalendarProvider date={'2023-05-31'} showTodayButton>
-          <ExpandableCalendar firstDay={1} onDayPress={handleDatePress} />
-          <AgendaList
-            sections={eventsData}
-            renderItem={renderAgendaItem}
-            // scrollToNextEvent
-            sectionStyle={styles.section}
-            dayFormat={'yyyy-MM-dd'}
-          />
-        </CalendarProvider>
-      </View>
-    );
-  }
+      <CalendarProvider date={new Date()} showTodayButton>
+        <ExpandableCalendar firstDay={1} />
+        <AgendaList
+          sections={events}
+          renderItem={renderAgendaItem}
+          sectionStyle={styles.section}
+          dayFormat={'ddd, MMM dd'}
+          viewOffset={40}
+        />
+      </CalendarProvider>
+      <TouchableOpacity style={styles.addButtonContainer} onPress={openModal}>
+        <Text style={styles.addButtonText}>+</Text>
+      </TouchableOpacity>
+    </View>
+  );
 });
 
 const styles = StyleSheet.create({
@@ -203,38 +98,74 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8f8f8',
     marginBottom: 120,
   },
-  itemContainer: {
-    marginTop: 10,
-    marginRight: 10,
-    width: 300,
-    padding: 10,
-    backgroundColor: 'lightgray',
-    borderRadius: 5,
-    marginBottom: 10,
-  },
+
   itemTitle: {
     fontWeight: 'bold',
     fontSize: 16,
   },
   section: {
-    backgroundColor: 'grey',
-    color: 'white',
-    textTransform: 'capitalize',
+    marginHorizontal: 10,
+    backgroundColor: '#rgba(194, 121, 164, 1)',
+    color: 'black',
+    //textTransform: 'capitalize',
   },
   itemHourText: {
     color: 'black',
-  },
-  itemDurationText: {
-    color: 'grey',
-    fontSize: 12,
-    marginTop: 4,
-    marginLeft: 4,
+    marginVertical: 5,
   },
   itemTitleText: {
     color: 'black',
-    marginLeft: 16,
     fontWeight: 'bold',
     fontSize: 16,
+  },
+  itemDescrText: {
+    marginTop: 10,
+    color: 'grey',
+  },
+  addButtonContainer: {
+    position: 'absolute',
+    bottom: 40,
+    right: 20,
+    backgroundColor: '#634ed2',
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  addButtonText: {
+    fontSize: 26,
+    color: 'white',
+  },
+  item: {
+    flexDirection: 'row', // Arrange children horizontally
+    padding: 10,
+    backgroundColor: 'white',
+    marginHorizontal: 10,
+    marginBottom: 10,
+    shadowColor: '#c279a4',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.5,
+    shadowRadius: 20,
+  },
+  timeContainer: {
+    flex: 1, // Take 1/3 of the row's width
+    marginRight: 10,
+    alignItems: 'center', // Center children horizontally
+  },
+  contentContainer: {
+    flex: 2,
+  },
+  emptyItem: {
+    paddingLeft: 20,
+    height: 52,
+    justifyContent: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: 'lightgrey',
+  },
+  emptyItemText: {
+    color: 'lightgrey',
+    fontSize: 14,
   },
 });
 

@@ -24,11 +24,13 @@ const Stack = createStackNavigator();
 const ClientsStack = ({route}) => {
   const {clientsInfo} = useContext(DataContext);
   const [searchQuery, setSearchQuery] = useState('');
+
   const filteredClients = clientsInfo.filter(client => {
     const fullName = `${client.first_name} ${client.last_name}`.toLowerCase();
     const search = searchQuery.toLowerCase();
     return fullName.includes(search);
   });
+
   const handleSearchQueryChange = query => {
     setSearchQuery(query);
   };
@@ -41,9 +43,19 @@ const ClientsStack = ({route}) => {
         options={{
           headerShown: true,
           headerTitle: 'Clients',
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
+          headerStyle: {
+            backgroundColor: '#634ed2',
+          },
+          headerTintColor: 'white',
           headerRight: () => (
             <TextInput
               placeholder="Search clients..."
+              placeholderTextColor="white"
+              style={{fontFamily: 'Poppins', color: 'white'}}
               value={searchQuery}
               onChangeText={handleSearchQueryChange}
             />
@@ -53,7 +65,14 @@ const ClientsStack = ({route}) => {
       <Stack.Screen
         name="ClientProfile"
         component={ClientProfileScreen}
-        options={{headerShown: true, headerTitle: 'Client Profile'}}
+        options={{
+          headerShown: true,
+          headerTitle: 'Client Profile',
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
+        }}
       />
     </Stack.Navigator>
   );
@@ -66,7 +85,7 @@ const ClientsTabIcon = ({size, focused, color}) => (
       style={{
         width: 30,
         height: 30,
-        tintColor: focused ? '#800080' : '#748c94',
+        tintColor: focused ? '#634ed2' : '#748c94',
       }}
       source={require('../../assets/icons/clients.png')}
     />
@@ -80,7 +99,7 @@ const CalendarTabIcon = ({size, focused, color}) => (
       style={{
         width: 30,
         height: 30,
-        tintColor: focused ? '#800080' : '#748c94',
+        tintColor: focused ? '#634ed2' : '#748c94',
       }}
       source={require('../../assets/icons/calendar.png')}
     />
@@ -94,7 +113,7 @@ const DashboardTabIcon = ({size, focused, color}) => (
       style={{
         width: 30,
         height: 30,
-        tintColor: focused ? '#800080' : '#748c94',
+        tintColor: focused ? '#634ed2' : '#748c94',
       }}
       source={require('../../assets/icons/dashboard.png')}
     />
@@ -108,7 +127,7 @@ const InsightsTabIcon = ({size, focused, color}) => (
       style={{
         width: 30,
         height: 30,
-        tintColor: focused ? '#800080' : '#748c94',
+        tintColor: focused ? '#634ed2' : '#748c94',
       }}
       source={require('../../assets/icons/insights.png')}
     />
@@ -122,7 +141,7 @@ const SettingsTabIcon = ({size, focused, color}) => (
       style={{
         width: 30,
         height: 30,
-        tintColor: focused ? '#800080' : '#748c94',
+        tintColor: focused ? '#634ed2' : '#748c94',
       }}
       source={require('../../assets/icons/settings.png')}
     />
@@ -165,6 +184,13 @@ const NavBar = () => {
         component={CalendarScreen}
         options={{
           tabBarIcon: CalendarTabIcon,
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
+          headerStyle: {
+            backgroundColor: '#634ed2',
+          },
         }}
       />
       <Tab.Screen
@@ -173,6 +199,10 @@ const NavBar = () => {
         initialParams={{userInfo}}
         options={{
           tabBarIcon: DashboardTabIcon,
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
         }}
       />
       <Tab.Screen
@@ -180,6 +210,10 @@ const NavBar = () => {
         component={InsightsScreen}
         options={{
           tabBarIcon: InsightsTabIcon,
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
         }}
       />
       <Tab.Screen
@@ -187,6 +221,10 @@ const NavBar = () => {
         component={SettingsScreen}
         options={{
           tabBarIcon: SettingsTabIcon,
+          headerTitleStyle: {
+            fontFamily: 'Poppins',
+            fontSize: 20,
+          },
         }}
       />
     </Tab.Navigator>

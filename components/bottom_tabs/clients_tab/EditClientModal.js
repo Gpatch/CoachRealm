@@ -8,6 +8,7 @@ import {
   Modal,
   TextInput,
 } from 'react-native';
+import {ScrollView} from 'react-native-gesture-handler';
 
 const EditClientModal = ({visible, closeModal, clientData, saveChanges}) => {
   const [editedData, setEditedData] = useState(clientData);
@@ -38,86 +39,109 @@ const EditClientModal = ({visible, closeModal, clientData, saveChanges}) => {
       onRequestClose={closeModal}>
       <View style={styles.modalContainer}>
         <View style={styles.modal}>
-          <Text style={styles.modalHeading}>Edit Client Information</Text>
-          <Text style={styles.fieldText}>First Name:</Text>
-          <TextInput
-            style={styles.input}
-            value={editedData.first_name}
-            onChangeText={text =>
-              setEditedData({...editedData, first_name: text})
-            }
-            placeholder="John"
-          />
-          <Text style={styles.fieldText}>Last Name:</Text>
-          <TextInput
-            style={styles.input}
-            value={editedData.last_name}
-            onChangeText={text =>
-              setEditedData({...editedData, last_name: text})
-            }
-            placeholder="Bloggs"
-          />
-          <Text style={styles.fieldText}> Email:</Text>
-          <TextInput
-            style={styles.input}
-            value={editedData.email}
-            onChangeText={text => setEditedData({...editedData, email: text})}
-            placeholder="joe.bloggs@mail.com"
-          />
-          <Text style={styles.fieldText}>Telephone number:</Text>
-          <TextInput
-            style={styles.input}
-            value={editedData.tel}
-            onChangeText={text => setEditedData({...editedData, tel: text})}
-            placeholder="07461293167"
-          />
-          <Text style={styles.fieldText}>Online:</Text>
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={[
-                styles.optionButton,
-                editedData.online ? styles.activeOptionButton : null,
-              ]}
-              onPress={() => setEditedData({...editedData, online: true})}>
-              <Text style={styles.optionButtonText}>Yes</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.optionButton,
-                !editedData.online ? styles.activeOptionButton : null,
-              ]}
-              onPress={() => setEditedData({...editedData, online: false})}>
-              <Text style={styles.optionButtonText}>No</Text>
-            </TouchableOpacity>
-          </View>
-          <Text style={styles.fieldText}>Sex:</Text>
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={[
-                styles.optionButton,
-                editedData.sex ? styles.activeOptionButton : null,
-              ]}
-              onPress={() => setEditedData({...editedData, sex: true})}>
-              <Text style={styles.optionButtonText}>Male</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.optionButton,
-                !editedData.sex ? styles.activeOptionButton : null,
-              ]}
-              onPress={() => setEditedData({...editedData, sex: false})}>
-              <Text style={styles.optionButtonText}>Female</Text>
-            </TouchableOpacity>
-          </View>
-          <Text style={styles.fieldText}>Total Earnings:</Text>
-          <TextInput
-            style={styles.input}
-            value={editedData.total_earnings.toString()}
-            onChangeText={text =>
-              setEditedData({...editedData, total_earnings: text})
-            }
-            placeholder="1000"
-          />
+          <ScrollView style={styles.scrollContentContainer}>
+            <Text style={styles.modalHeading}>Edit Client Information</Text>
+            <Text style={styles.fieldText}>First Name:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.first_name}
+              onChangeText={text =>
+                setEditedData({...editedData, first_name: text})
+              }
+              placeholder="John"
+            />
+            <Text style={styles.fieldText}>Last Name:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.last_name}
+              onChangeText={text =>
+                setEditedData({...editedData, last_name: text})
+              }
+              placeholder="Bloggs"
+            />
+            <Text style={styles.fieldText}> Email:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.email}
+              onChangeText={text => setEditedData({...editedData, email: text})}
+              placeholder="joe.bloggs@mail.com"
+            />
+            <Text style={styles.fieldText}>Telephone number:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.tel}
+              onChangeText={text => setEditedData({...editedData, tel: text})}
+              placeholder="07461293167"
+            />
+            <Text style={styles.fieldText}>Online:</Text>
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.optionButton,
+                  editedData.online ? styles.activeOptionButton : null,
+                ]}
+                onPress={() => setEditedData({...editedData, online: 1})}>
+                <Text style={styles.optionButtonText}>Yes</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.optionButton,
+                  !editedData.online ? styles.activeOptionButton : null,
+                ]}
+                onPress={() => setEditedData({...editedData, online: 0})}>
+                <Text style={styles.optionButtonText}>No</Text>
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.fieldText}>Sex:</Text>
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.optionButton,
+                  editedData.sex ? styles.activeOptionButton : null,
+                ]}
+                onPress={() => setEditedData({...editedData, sex: 1})}>
+                <Text style={styles.optionButtonText}>Male</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.optionButton,
+                  !editedData.sex ? styles.activeOptionButton : null,
+                ]}
+                onPress={() => setEditedData({...editedData, sex: 0})}>
+                <Text style={styles.optionButtonText}>Female</Text>
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.fieldText}>Sessions Left:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.sessions_left.toString()}
+              onChangeText={text =>
+                setEditedData({...editedData, sessions_left: parseInt(text)})
+              }
+              placeholder="1000"
+            />
+            <Text style={styles.fieldText}>Total Sessions:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.total_sessions.toString()}
+              onChangeText={text =>
+                setEditedData({...editedData, total_sessions: parseInt(text)})
+              }
+              placeholder="1000"
+            />
+            <Text style={styles.fieldText}>Total Earnings:</Text>
+            <TextInput
+              style={styles.input}
+              value={editedData.total_earnings.toString()}
+              onChangeText={text =>
+                setEditedData({
+                  ...editedData,
+                  total_earnings: parseFloat(text),
+                })
+              }
+              placeholder="1000"
+            />
+          </ScrollView>
           <TouchableOpacity
             style={[
               styles.saveButton,
@@ -145,9 +169,14 @@ const styles = StyleSheet.create({
   },
   modal: {
     width: '80%',
+    height: '70%',
     backgroundColor: 'white',
     padding: 20,
     borderRadius: 10,
+  },
+  scrollContentContainer: {
+    flexGrow: 1,
+    paddingBottom: 20,
   },
   modalHeading: {
     fontSize: 20,

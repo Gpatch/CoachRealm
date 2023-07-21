@@ -63,11 +63,7 @@ const ClientsScreen = ({clients}) => {
 
   const renderClientItem = ({item}) => {
     const sessionsLeft = item.sessions_left;
-    let sessionsLeftColor = 'green';
-
-    if (sessionsLeft < 7) {
-      sessionsLeftColor = '#ff7f00';
-    }
+    let sessionsLeftColor = 'black';
 
     if (sessionsLeft < 5) {
       sessionsLeftColor = 'red';
@@ -115,7 +111,7 @@ const ClientsScreen = ({clients}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF0F5',
+    backgroundColor: '#fff',
   },
   listContent: {
     paddingBottom: 140, // Adjust the value to leave space for the navigation menu
@@ -130,25 +126,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'black',
     borderRadius: 8,
-    shadowColor: 'rgba(0, 0, 0, 0.5)',
-    shadowOffset: {width: 0, height: 4},
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
+    shadowColor: 'rgba(99, 78, 210 , 0.8)',
+    shadowOffset: {width: 3, height: 3},
+    shadowOpacity: 0.5,
+    shadowRadius: 53,
   },
 
   clientName: {
+    fontFamily: 'Poppins-Medium',
     fontSize: 18,
-    fontWeight: '600',
     marginBottom: 8,
   },
   sessionLeft: {
+    fontFamily: 'Poppins',
     fontSize: 16,
   },
   addButtonContainer: {
     position: 'absolute',
     bottom: 160,
     right: 20,
-    backgroundColor: '#800080',
+    backgroundColor: '#634ed2',
     width: 50,
     height: 50,
     borderRadius: 25,

@@ -12,6 +12,7 @@
   "dependencies": {
     "@react-native-community/blur": "^4.3.2",
     "@react-native-community/masked-view": "^0.1.11",
+    "@react-native-community/push-notification-ios": "^1.11.0",
     "@react-native-picker/picker": "^2.4.10",
     "@react-navigation/bottom-tabs": "^6.5.7",
     "@react-navigation/native": "^6.1.6",
@@ -23,6 +24,7 @@
     "react-native-calendars": "^1.1297.0",
     "react-native-date-picker": "^4.2.13",
     "react-native-dropdown-picker": "^5.4.6",
+    "react-native-dropdown-select-list": "^2.0.4",
     "react-native-gesture-handler": "^2.10.0",
     "react-native-picker": "^4.3.7",
     "react-native-reanimated": "^3.1.0",
