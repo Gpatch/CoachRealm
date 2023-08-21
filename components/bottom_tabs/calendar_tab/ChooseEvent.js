@@ -12,9 +12,15 @@ import {
 } from 'react-native';
 import {SelectList} from 'react-native-dropdown-select-list';
 import DatePicker from 'react-native-date-picker';
-import ClientChooseModal from './ChooseClient';
-import {getClientsInfo} from '../../../db_management/local_db_data';
+import {
+  getClientsInfo,
+  addNewEvent,
+  getEventsInfo,
+} from '../../../db_management/local_db_data';
+
+import {sortByDate, sortByTime} from '../../../helpers/events_sorting';
 import DataContext from '../../DataContext';
+import {postEventsToApi} from '../../../db_management/api_calls';
 
 const EventOptionsModal = ({visible, closeModal, openModal}) => {
   const [eventType, setEventType] = useState('');
@@ -60,25 +66,6 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
     setCustomEventVisible(false);
   };
 
-  //Sorting events for a date by time
-  const sortByDate = eventsArray => {
-    const sortedData = eventsArray.sort(
-      (a, b) => new Date(a.title) - new Date(b.title),
-    );
-    return sortedData;
-  };
-
-  //Sorting events for a date by time
-  const sortByTime = (eventsArray, foundItem) => {
-    const sortedData = foundItem.data.sort(
-      (a, b) => new Date(a.from_time) - new Date(b.from_time),
-    );
-    const updatedEvents = eventsArray.map(event =>
-      event.title === date ? {...event, data: sortedData} : event,
-    );
-    return updatedEvents;
-  };
-
   const formatDateToYYYYMMDD = d => {
     const year = d.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -90,9 +77,11 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
     let data;
     let formattedDate = formatDateToYYYYMMDD(date);
 
+    console.log(fromDate.toISOString());
+
     if (eventType === 'Session') {
       data = {
-        id: events.length + 1,
+        internal_id: events.length + 1, //REPLACE WITH FINDING MAX ID IN DB
         user_id: 1,
         client_id: chosenClient.id,
         type: 0,
@@ -106,7 +95,7 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
 
     if (eventType === 'Other') {
       data = {
-        id: events.length + 1,
+        internal_id: events.length + 1,
         user_id: 1,
         client_id: -1,
         type: 1,
@@ -208,9 +197,14 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
   };
 
   const submitEvent = async () => {
-    const rawEvent = constructingRawEvent();
+    let rawEvent = constructingRawEvent();
+    const generatedId = await addNewEvent(rawEvent);
+    rawEvent.id = generatedId;
+    await postEventsToApi(rawEvent);
+
     const transformedEvent = await transformRawEvent(rawEvent, chosenClient);
     appendNewEvent(transformedEvent);
+
     resetStates();
     closeModal();
   };
@@ -224,8 +218,8 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
     if (eventType !== '') {
       if (
         eventType === 'Session' &&
-        chosenClient !== undefined &&
-        fromDate < untilDate
+        chosenClient !== undefined
+        //fromDate < untilDate
       ) {
         setValidSubmit(true);
       } else if (eventType === 'Other' && customEvent !== '') {
@@ -237,14 +231,7 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
     } else {
       setValidSubmit(false);
     }
-  }, [
-    eventType,
-    chosenClient,
-    customEvent,
-    setChosenClient,
-    fromDate,
-    untilDate,
-  ]);
+  }, [eventType, chosenClient, customEvent, fromDate, untilDate]);
 
   return (
     <Modal

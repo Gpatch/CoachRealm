@@ -89,6 +89,7 @@ const ClientProfileScreen = ({route, navigation}) => {
       <TouchableOpacity style={styles.editButton} onPress={handleEdit}>
         <Text style={styles.editButtonText}>Edit</Text>
       </TouchableOpacity>
+      <Text style={styles.nameText}>{`${editedClientData.id}`}</Text>
       <Text
         style={
           styles.nameText

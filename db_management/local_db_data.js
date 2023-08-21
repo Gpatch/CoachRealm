@@ -20,14 +20,15 @@ export const addNewClient = async (data, total, userId) => {
           data.total_earnings,
         ],
         (tx, result) => {
-          console.log('Data inserted successfully for client');
+          console.log('New Client data inserted successfully');
+          const generatedId = result.insertId;
 
           tx.executeSql(
             'UPDATE users SET total_clients = ? WHERE id = ?',
             [total, userId],
             (tx, result) => {
-              console.log('Total clients value has been updated');
-              resolve();
+              console.log('Total clients value for the user has been updated');
+              resolve(generatedId);
             },
             error => {
               console.log(
@@ -39,7 +40,7 @@ export const addNewClient = async (data, total, userId) => {
           );
         },
         error => {
-          console.log('Error occurred while inserting data:', error);
+          console.log('Error occurred while inserting clients data:', error);
           reject(error);
         },
       );
@@ -92,20 +93,24 @@ export const addNewEvent = async data => {
   return new Promise((resolve, reject) => {
     db.transaction(tx => {
       tx.executeSql(
-        'INSERT INTO events (user_id, client_id, type, description, from, until) VALUES (?, ?, ?, ?, ?, ?)',
+        'INSERT INTO events (user_id, client_inner_id, type, custom_event, description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         [
           data.user_id,
-          data.client_id,
+          data.client_inner_id,
           data.type,
+          data.custom_event,
           data.description,
-          data.from,
-          data.until,
+          data.date,
+          data.from_time,
+          data.until_time,
         ],
         (tx, result) => {
-          console.log('Data inserted successfully for event');
+          const generatedId = result.insertId;
+          console.log('Event data inserted successfully for event');
+          resolve(generatedId);
         },
         error => {
-          console.log('Error occurred while inserting data:', error);
+          console.log('Error occurred while inserting event data:', error);
           reject(error);
         },
       );
@@ -234,7 +239,10 @@ export const getEventsInfo = async userId => {
     const db = SQLite.openDatabase({name: 'users.db', createFromLocation: 1});
     db.transaction(tx => {
       tx.executeSql(
-        'SELECT * FROM events WHERE user_id=?',
+        `SELECT events.*, clients.first_name, clients.last_name 
+        FROM events
+        LEFT JOIN clients ON events.client_inner_id = clients.id
+        WHERE events.user_id = ?`,
         [userId],
         (tx, results) => {
           const rows = results.rows;

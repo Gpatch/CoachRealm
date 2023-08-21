@@ -16,6 +16,7 @@ import {getClientInfo} from '../../../db_management/local_db_data';
 import DataContext from '../../DataContext';
 
 const AgendaItem = ({item}) => {
+  console.log('item: ' + JSON.stringify(item));
   const convertDateToTime = date => {
     const processedDate = new Date(date);
     const timeString = new Intl.DateTimeFormat('en-US', {
@@ -48,16 +49,12 @@ const AgendaItem = ({item}) => {
 
 const ClientsCalendar = React.memo(() => {
   const [modalVisible, setModalVisible] = useState(false);
-  const {events} = useContext(DataContext);
+  const {events, setEvents} = useContext(DataContext);
 
   // Function to render each item in the agenda
   const renderAgendaItem = useCallback(({item}) => {
     return <AgendaItem item={item} />;
   }, []);
-
-  // Calculate the maximum height for the Agenda
-  //const windowHeight = Dimensions.get('window').height;
-  //const maxAgendaHeight = windowHeight - 100; // Adjust the value as needed
 
   const openModal = () => {
     setModalVisible(true);
@@ -66,6 +63,19 @@ const ClientsCalendar = React.memo(() => {
   const closeModal = () => {
     setModalVisible(false);
   };
+
+  const removedPastEvents = () => {
+    const filteredEvents = events.filter(
+      event => new Date(event.title) >= new Date(),
+    );
+    setEvents(filteredEvents);
+  };
+
+  // useEffect(() => {
+  //   console.log(JSON.stringify(events));
+  //   console.log(new Date());
+  //   removedPastEvents();
+  // }, []);
 
   return (
     <View style={styles.container}>

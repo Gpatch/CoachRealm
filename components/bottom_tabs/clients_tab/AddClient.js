@@ -9,7 +9,10 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import {addNewClient} from '../../../db_management/local_db_data';
+import {
+  addNewClient,
+  getClientInfo,
+} from '../../../db_management/local_db_data';
 import {getClientsInfo} from '../../../db_management/local_db_data';
 import {postClientsToApi} from '../../../db_management/api_calls';
 import DataContext from '../../DataContext';
@@ -153,8 +156,8 @@ const NewClientModal = ({
         alert('Please choose the sex of the client');
         return;
       } else {
-        const data = {
-          internal_id: clients.length + 1,
+        console.log(clients.length);
+        const local_data = {
           user_id: userId,
           email: email,
           first_name: firstName,
@@ -166,9 +169,27 @@ const NewClientModal = ({
           sessions_left: sessionsLeft,
           total_earnings: earnings,
         };
-        await addNewClient(data, clients.length + 1, userId);
-        await postClientsToApi(data);
 
+        const client_id = await addNewClient(
+          local_data,
+          clients.length + 1,
+          userId,
+        );
+
+        const api_data = {
+          id: client_id,
+          user_id: userId,
+          email: email,
+          first_name: firstName,
+          last_name: lastName,
+          tel: tel,
+          sex: sex,
+          online: onlineClient,
+          total_sessions: totalSessions,
+          sessions_left: sessionsLeft,
+          total_earnings: earnings,
+        };
+        await postClientsToApi(api_data);
         const d = await getClientsInfo(1);
         updateClients(d);
         updateTotalClients(d.length);
