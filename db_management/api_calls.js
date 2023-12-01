@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export const postClientsToApi = async data => {
   try {
-    const apiUrl = 'http://192.168.0.17:3000/clients/data';
+    const apiUrl = 'http://192.168.1.196:3000/clients/data';
 
     const response = await axios.post(apiUrl, data, {
       headers: {
@@ -26,7 +26,7 @@ export const postClientsToApi = async data => {
 
 export const postEventsToApi = async data => {
   try {
-    const apiUrl = 'http://192.168.0.17:3000/events/data';
+    const apiUrl = 'http://192.168.1.196:3000/events/data';
 
     const response = await axios.post(apiUrl, data, {
       headers: {
@@ -49,7 +49,7 @@ export const postEventsToApi = async data => {
 
 export const postUpdatedClientToApi = async data => {
   try {
-    const apiUrl = 'http://192.168.0.17:3000/clients/updateclient';
+    const apiUrl = 'http://192.168.1.196:3000/clients/updateclient';
 
     const response = await axios.post(apiUrl, data, {
       headers: {
@@ -72,7 +72,7 @@ export const postUpdatedClientToApi = async data => {
 
 export const postDeleteClientsToApi = async data => {
   try {
-    const apiUrl = 'http://192.168.0.17:3000/clients/delete';
+    const apiUrl = 'http://192.168.1.196:3000/clients/delete';
 
     const response = await axios.post(apiUrl, data, {
       headers: {
@@ -95,7 +95,7 @@ export const postDeleteClientsToApi = async data => {
 
 export const postUpdateUserToApi = async data => {
   try {
-    const apiUrl = 'http://192.168.0.17:3000/clients/updateuser';
+    const apiUrl = 'http://192.168.1.196:3000/clients/updateuser';
 
     const response = await axios.post(apiUrl, data, {
       headers: {
@@ -120,7 +120,7 @@ export const uploadDataUsers = async () => {
   const db = SQLite.openDatabase({name: 'users.db'});
   return new Promise((resolve, reject) => {
     axios
-      .get('http://192.168.0.17:3000/users')
+      .get('http://192.168.1.196:3000/users')
       .then(response => {
         const data = response.data;
         const query = `INSERT INTO users (id, email, password, first_name, last_name, org_name, tel, total_clients) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -165,7 +165,7 @@ export const uploadDataClients = async () => {
   const db = SQLite.openDatabase({name: 'users.db'});
 
   try {
-    const response = await axios.get('http://192.168.0.17:3000/clients');
+    const response = await axios.get('http://192.168.1.196:3000/clients');
     const data = response.data;
 
     await new Promise((resolve, reject) => {
@@ -226,17 +226,17 @@ export const uploadDataEvents = async () => {
   const db = SQLite.openDatabase({name: 'users.db'});
   return new Promise((resolve, reject) => {
     axios
-      .get('http://192.168.0.17:3000/events')
+      .get('http://192.168.1.196:3000/events')
       .then(response => {
         const data = response.data;
         db.transaction(tx => {
           data.forEach(event => {
             tx.executeSql(
-              'INSERT INTO events (id, user_id, client_inner_id, type, custom_event,  description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+              'INSERT INTO events (id, user_id, title, type, custom_event,  description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
               [
                 event.inner_id,
                 event.user_id,
-                event.client_inner_id,
+                event.title,
                 event.type,
                 event.custom_event,
                 event.description,

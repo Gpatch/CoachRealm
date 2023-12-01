@@ -93,10 +93,10 @@ export const addNewEvent = async data => {
   return new Promise((resolve, reject) => {
     db.transaction(tx => {
       tx.executeSql(
-        'INSERT INTO events (user_id, client_inner_id, type, custom_event, description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO events (user_id, title, type, custom_event, description, date, from_time, until_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         [
           data.user_id,
-          data.client_inner_id,
+          data.title,
           data.type,
           data.custom_event,
           data.description,
@@ -239,10 +239,7 @@ export const getEventsInfo = async userId => {
     const db = SQLite.openDatabase({name: 'users.db', createFromLocation: 1});
     db.transaction(tx => {
       tx.executeSql(
-        `SELECT events.*, clients.first_name, clients.last_name 
-        FROM events
-        LEFT JOIN clients ON events.client_inner_id = clients.id
-        WHERE events.user_id = ?`,
+        `SELECT * FROM events WHERE user_id=?`,
         [userId],
         (tx, results) => {
           const rows = results.rows;

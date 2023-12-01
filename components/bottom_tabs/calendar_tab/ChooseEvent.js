@@ -77,13 +77,18 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
     let data;
     let formattedDate = formatDateToYYYYMMDD(date);
 
-    console.log(fromDate.toISOString());
+    let constructed_title;
+
+    if (eventType === 'Session') {
+      constructed_title = `${eventType}: ${chosenClient.first_name} ${chosenClient.last_name}`;
+    } else {
+      constructed_title = `${customEvent}`;
+    }
 
     if (eventType === 'Session') {
       data = {
-        internal_id: events.length + 1, //REPLACE WITH FINDING MAX ID IN DB
         user_id: 1,
-        client_id: chosenClient.id,
+        title: constructed_title,
         type: 0,
         custom_event: '',
         description: description,
@@ -95,9 +100,8 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
 
     if (eventType === 'Other') {
       data = {
-        internal_id: events.length + 1,
         user_id: 1,
-        client_id: -1,
+        title: constructed_title,
         type: 1,
         custom_event: customEvent,
         description: description,
@@ -111,30 +115,13 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
 
   //Convert raw data entry to format for the calendar
   const transformRawEvent = async (rawEvent, client) => {
-    let type;
-    let constructed_title;
-    switch (rawEvent.type) {
-      case 0:
-        type = 'Session';
-        break;
-      case 1:
-        type = 'Other';
-        break;
-    }
-
-    if (type === 'Session') {
-      constructed_title = `${type}: ${client.first_name} ${client.last_name}`;
-    } else {
-      constructed_title = `${rawEvent.custom_event}`;
-    }
-
     const final = {
       title: rawEvent.date,
       data: [
         {
           from_time: rawEvent.from_time,
           until_time: rawEvent.until_time,
-          title: constructed_title,
+          title: rawEvent.title,
           description: rawEvent.description,
         },
       ],

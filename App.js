@@ -37,30 +37,13 @@ const App = () => {
 
   //Convert raw data entry to format for the calendar
   const transformRawEvent = rawEvent => {
-    let type;
-    let constructed_title;
-    switch (rawEvent.type) {
-      case 0:
-        type = 'Session';
-        break;
-      case 1:
-        type = 'Other';
-        break;
-    }
-
-    if (type === 'Session') {
-      constructed_title = `${type}: ${rawEvent.first_name} ${rawEvent.last_name}`;
-    } else {
-      constructed_title = `${rawEvent.custom_event}`;
-    }
-
     const final = {
       title: rawEvent.date,
       data: [
         {
           from_time: rawEvent.from_time,
           until_time: rawEvent.until_time,
-          title: constructed_title,
+          title: rawEvent.title,
           description: rawEvent.description,
         },
       ],
@@ -94,7 +77,6 @@ const App = () => {
     let eventsArray = [];
     rawEvents.forEach(event => {
       let transformedEvent = transformRawEvent(event);
-      console.log('single trans: ' + JSON.stringify(transformedEvent));
       eventsArray = appendNewEvent(eventsArray, transformedEvent);
     });
     return eventsArray;

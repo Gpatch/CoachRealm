@@ -16,7 +16,6 @@ import {getClientInfo} from '../../../db_management/local_db_data';
 import DataContext from '../../DataContext';
 
 const AgendaItem = ({item}) => {
-  console.log('item: ' + JSON.stringify(item));
   const convertDateToTime = date => {
     const processedDate = new Date(date);
     const timeString = new Intl.DateTimeFormat('en-US', {
