@@ -132,12 +132,17 @@ const EventOptionsModal = ({visible, closeModal, openModal}) => {
   //Appends a new event of transformed format to events ready for agenda
   const appendNewEvent = event => {
     if (events.length > 0) {
-      const foundItem = events.find(item => item.title === event.title);
-      if (foundItem) {
-        foundItem.data.push(event.data[0]);
+      const foundItemIndex = events.findIndex(
+        item => item.title === event.title,
+      );
+      if (foundItemIndex !== -1) {
         const updatedEvents = [...events];
+        updatedEvents[foundItemIndex].data.push(event.data[0]);
         const sortedDateEvents = sortByDate(updatedEvents);
-        const sortedEvents = sortByTime(sortedDateEvents, foundItem);
+        const sortedEvents = sortByTime(
+          sortedDateEvents,
+          updatedEvents[foundItemIndex],
+        );
         setEvents(sortedEvents);
       } else {
         const updatedEvents = [

@@ -53,23 +53,28 @@ const App = () => {
 
   //Appends a new event of transformed format to events ready for agenda
   const appendNewEvent = (eventsArray, event) => {
-    if (eventsArray.length > 0) {
-      const foundItem = eventsArray.find(item => item.title === event.title);
-      if (foundItem) {
-        foundItem.data.push(event.data[0]);
-        const sortedDateEvents = sortByDate(eventsArray);
-        const sortedEvents = sortByTime(sortedDateEvents, foundItem);
-        return sortedEvents;
-      } else {
-        const updatedEvents = [
-          ...events,
-          {title: event.title, data: event.data},
-        ];
-        const sortedEvents = sortByDate(updatedEvents);
-        return sortedEvents;
-      }
+    const foundItemIndex = eventsArray.findIndex(
+      item => item.title === event.title,
+    );
+
+    if (foundItemIndex !== -1) {
+      // Item with matching title found
+      const updatedEventsArray = [...eventsArray];
+      updatedEventsArray[foundItemIndex].data.push(event.data[0]);
+      const sortedDateEvents = sortByDate(updatedEventsArray);
+      const sortedEvents = sortByTime(
+        sortedDateEvents,
+        updatedEventsArray[foundItemIndex],
+      );
+      return sortedEvents;
     } else {
-      return [event];
+      // Item with matching title not found
+      const updatedEvents = [
+        ...eventsArray,
+        {title: event.title, data: event.data},
+      ];
+      const sortedEvents = sortByDate(updatedEvents);
+      return sortedEvents;
     }
   };
 

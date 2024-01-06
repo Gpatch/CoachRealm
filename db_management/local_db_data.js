@@ -250,7 +250,7 @@ export const getEventsInfo = async userId => {
             }
             resolve(eventsArray);
           } else {
-            console.log('empty');
+            console.log('empty events');
             resolve([]);
           }
         },

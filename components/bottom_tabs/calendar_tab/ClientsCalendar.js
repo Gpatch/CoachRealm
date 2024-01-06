@@ -27,7 +27,11 @@ const AgendaItem = ({item}) => {
   };
 
   return (
-    <TouchableOpacity style={styles.item}>
+    <TouchableOpacity
+      style={styles.item}
+      onPress={() => {
+        console.log('pressed');
+      }}>
       <View style={styles.timeContainer}>
         <Text style={styles.itemHourText}>
           {convertDateToTime(item.from_time)}

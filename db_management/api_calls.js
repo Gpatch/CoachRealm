@@ -12,11 +12,11 @@ export const postClientsToApi = async data => {
     });
 
     if (response.status !== 200) {
-      throw new Error('Failed to post data to the API');
+      throw new Error('Failed to post clients data to the API');
     }
 
     // Data posted successfully to the API
-    console.log('Data posted successfully');
+    console.log('Clients data posted successfully');
     return Promise.resolve();
   } catch (error) {
     console.error(error);
@@ -85,7 +85,7 @@ export const postDeleteClientsToApi = async data => {
     }
 
     // Data posted successfully to the API
-    console.log('Data posted successfully');
+    console.log('Clients delete request posted successfully');
     return Promise.resolve();
   } catch (error) {
     console.error(error);
@@ -108,7 +108,7 @@ export const postUpdateUserToApi = async data => {
     }
 
     // Data posted successfully to the API
-    console.log('Data posted successfully');
+    console.log('Client update request posted successfully');
     return Promise.resolve();
   } catch (error) {
     console.error(error);
